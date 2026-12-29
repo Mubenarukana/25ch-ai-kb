@@ -1,0 +1,25 @@
+name: validate
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # 課金と肥大化の防止: 文章以外のファイルと大きなファイルを自動で弾く
+      - name: file guard (text only, <= 200KB each)
+        run: |
+          bad=0
+          while IFS= read -r f; do
+            case "$f" in
+              *.md|*.json|*.yaml|*.yml|*.py|*.txt|*.html) ;;
+              *) echo "許可されていない種類のファイル: $f"; bad=1 ;;
+            esac
+            size=$(stat -c%s "$f" 2>/dev/null || echo 0)
+            if [ "$size" -gt 204800 ]; then echo "大きすぎるファイル: $f ($size bytes)"; bad=1; fi
+          done < <(git ls-files)
+          exit $bad
+      - name: build and validate index
+        run: python3 scripts/build_index.py
