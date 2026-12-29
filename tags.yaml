@@ -1,0 +1,20 @@
+# タグ登録簿（アルファベット順）。新タグはまずここに足す。
+# slug は英語小文字。label は日本語表示名。aliases は検索用の別名。
+- slug: blender
+  label: Blender
+  aliases: [bpy]
+- slug: character-modeling
+  label: キャラクターモデリング
+  aliases: [キャラモデリング, 人物モデリング]
+- slug: hair
+  label: 髪
+  aliases: [kami, hairstyle, 髪の毛]
+- slug: likeness
+  label: 似せ（似ない問題）
+  aliases: [似ない, 似せ方, resemblance]
+- slug: review-process
+  label: 検品・レビュー手順
+  aliases: [検品, レビュー, チェック手順]
+- slug: silhouette
+  label: 輪郭（シルエット）
+  aliases: [シルエット, アウトライン]

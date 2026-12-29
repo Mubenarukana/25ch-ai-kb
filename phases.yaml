@@ -1,0 +1,11 @@
+# 工程（小分類）の登録簿。並びはアルファベット順ではなく工程の順。
+# 大分類（何を作るか）とは別の軸。1件に主工程は1つ、またがる場合は also_phases に足す。
+- slug: creation
+  label: 作る
+  description: モデルや絵そのものを作る工程（モデリング、描画、仕上げ）
+- slug: motion
+  label: 動かす
+  description: リグ・ポーズ・アニメーションと、ゲーム／VTuber／VRChatなどリアルタイムで使う工程
+- slug: export
+  label: 書き出す
+  description: 動画・画像としてレンダリング／出力する工程と、形式ごとの注意
