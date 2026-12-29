@@ -15,6 +15,9 @@
 - slug: hair
   label: 髪
   aliases: [kami, hairstyle, 髪の毛]
+- slug: image-generation
+  label: 画像生成
+  aliases: [生成AI, 参照画像生成]
 - slug: likeness
   label: 似せ（似ない問題）
   aliases: [似ない, 似せ方, resemblance]

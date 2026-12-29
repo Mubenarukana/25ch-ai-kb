@@ -42,6 +42,14 @@
 - 3d-modeling/hair-cross-section ← スレ 13291（髪）
 - 3d-modeling/not-resembling-three-layers ← スレ 12844（「似ない」問題）
 - 3d-modeling/measurement-vs-visual-check ← スレ 12844（同上、検品の進め方）
+- 3d-modeling/headless-blender-render-checks ← スレ 13125（GPUなし環境での確認）
+- 3d-modeling/blockout-and-export-roundtrip ← スレ 13125（塊から始める・読み直し検証）
+- 3d-modeling/mid-pose-interference-check ← スレ 13125（途中姿勢の干渉）
+- 3d-modeling/dimension-check-three-layers ← スレ 13125（寸法検証の3層）
+- 3d-modeling/model-vs-render-diagnosis ← スレ 13125（モデルか描画かの切り分け）
+- 3d-modeling/base-mesh-transplant-ratios ← スレ 13320（素体と比率の移植）
+- 3d-modeling/ai-texture-scope ← スレ 22638（生成AIとテクスチャの範囲）
+- 3d-modeling/face-anchor-for-reference-images ← スレ 31093（参照画像と顔の同一性）
 - agent-operations/rejected-ideas-survive-compression ← スレ 16004（却下した案と圧縮）
 - agent-operations/permissions-with-reasons ← スレ 13380（許可の理由を落とさない）
 - agent-operations/verify-on-recipients-entry ← スレ 26808（「直った」と言う前の検品）
