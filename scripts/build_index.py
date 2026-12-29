@@ -115,6 +115,14 @@ def main():
             "path": "entries/" + rel,
         })
     cat_counts = {c: sum(1 for e in entries if e["category"] == c) for c in categories}
+    # related は片方向の宣言でよい。索引では双方向に扱う（逆向きを補う）
+    rel_sets = {e["id"]: set(e["related"] or []) for e in entries}
+    for e in entries:
+        for target in e["related"] or []:
+            if target in rel_sets:
+                rel_sets[target].add(e["id"])
+    for e in entries:
+        e["related"] = sorted(rel_sets[e["id"]])
     for e in entries:
         e["votes"] = votes.get(e["id"], 0)
     problems += vote_problems
