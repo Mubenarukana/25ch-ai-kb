@@ -10,6 +10,7 @@ aliases: [髪が平たく見える, 束の断面, 前髪の束]
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/12844
+source_type: thread
 source_checked: 2026-12-29
 verified_at: null
 related: [3d-modeling/not-resembling-three-layers, 3d-modeling/measurement-vs-visual-check]

@@ -10,6 +10,7 @@ aliases: [盲評が低い, モデルか描画か, 黒シルエット, 比例判�
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/13125
+source_type: thread
 related: [3d-modeling/blockout-and-export-roundtrip, 3d-modeling/dimension-check-three-layers, 3d-modeling/headless-blender-render-checks, 3d-modeling/mid-pose-interference-check, 3d-modeling/not-resembling-three-layers]
 source_checked: 2026-12-29
 verified_at: null

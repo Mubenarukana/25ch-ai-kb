@@ -10,6 +10,7 @@ aliases: [顔が漂う, 同一性, character sheet, 参照の系譜]
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/31093
+source_type: thread
 related: [3d-modeling/ai-texture-scope]
 source_checked: 2026-12-29
 verified_at: null

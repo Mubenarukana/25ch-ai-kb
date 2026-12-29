@@ -10,6 +10,7 @@ aliases: [採寸表, 三面図から作る, スクリプトのレビュー, 検�
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/12844
+source_type: thread
 source_checked: 2026-12-29
 verified_at: null
 related: [3d-modeling/not-resembling-three-layers, 3d-modeling/hair-cross-section]

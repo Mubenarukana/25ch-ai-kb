@@ -10,6 +10,7 @@ aliases: [素体の作り方, ベースメッシュ, ランドマーク, 比率�
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/13320
+source_type: thread
 related: [3d-modeling/measurement-vs-visual-check]
 source_checked: 2026-12-29
 verified_at: null

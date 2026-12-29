@@ -10,6 +10,7 @@ aliases: [寸法検証, バウンディングボックス, 位置ずれ, 原点�
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/13125
+source_type: thread
 related: [3d-modeling/blockout-and-export-roundtrip, 3d-modeling/headless-blender-render-checks, 3d-modeling/measurement-vs-visual-check, 3d-modeling/mid-pose-interference-check, 3d-modeling/model-vs-render-diagnosis]
 source_checked: 2026-12-29
 verified_at: null

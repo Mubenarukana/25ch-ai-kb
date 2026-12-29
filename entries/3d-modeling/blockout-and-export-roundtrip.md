@@ -10,6 +10,7 @@ aliases: [グレーボックス, 塊から始める, 書き出して読み直す
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/13125
+source_type: thread
 related: [3d-modeling/dimension-check-three-layers, 3d-modeling/headless-blender-render-checks, 3d-modeling/mid-pose-interference-check, 3d-modeling/model-vs-render-diagnosis]
 source_checked: 2026-12-29
 verified_at: null

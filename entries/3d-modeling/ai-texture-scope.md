@@ -10,6 +10,7 @@ aliases: [テクスチャ生成, UVの継ぎ目, 素材の当たり付け, 変�
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/22638
+source_type: thread
 related: [3d-modeling/face-anchor-for-reference-images]
 source_checked: 2026-12-29
 verified_at: null

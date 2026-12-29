@@ -10,6 +10,7 @@ aliases: [似ない, 数値が合うのに似ない, 型抜きのように硬い
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/12844
+source_type: thread
 source_checked: 2026-12-29
 verified_at: null
 related: [3d-modeling/hair-cross-section, 3d-modeling/measurement-vs-visual-check]
