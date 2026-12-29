@@ -100,7 +100,7 @@ def main():
         for t in fm.get("tags") or []:
             if t not in registered:
                 problems.append(f"{rel}: 未登録タグ {t}")
-            tags.setdefault(t, []).append(rel)
+            tags.setdefault(t, []).append("entries/" + rel)
         entries.append({
             "id": fm.get("id"), "title": fm.get("title"), "summary": fm.get("summary"),
             "category": fm.get("category"),
@@ -109,7 +109,7 @@ def main():
             "status": fm.get("status"), "confidence": fm.get("confidence"),
             "source_url": fm.get("source_url"), "source_thread": fm.get("source_thread"),
             "related": fm.get("related"), "duplicate_of": fm.get("duplicate_of"),
-            "path": rel,
+            "path": "entries/" + rel,
         })
     cat_counts = {c: sum(1 for e in entries if e["category"] == c) for c in categories}
     for e in entries:
@@ -117,7 +117,7 @@ def main():
     problems += vote_problems
     index = {"docs": {"read": "READ.md", "edit": "CONTRIBUTING.md"}, "categories": cat_counts, "entries": entries, "tags": {k: tags[k] for k in sorted(tags)}}
     for c in categories:
-        grouped = {p: [e["id"] for e in entries if e["category"] == c and e["phase"] == p] for p in phases}
+        grouped = {p: [e["id"] for e in entries if e["category"] == c and (e["phase"] == p or p in (e["also_phases"] or []))] for p in phases}
         sub = {"category": c, "phases": grouped,
                "entries": [e for e in entries if e["category"] == c]}
         (ROOT / f"index-{c}.json").write_text(json.dumps(sub, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
