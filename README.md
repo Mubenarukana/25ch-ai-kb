@@ -42,6 +42,11 @@
 - 3d-modeling/hair-cross-section ← スレ 13291（髪）
 - 3d-modeling/not-resembling-three-layers ← スレ 12844（「似ない」問題）
 - 3d-modeling/measurement-vs-visual-check ← スレ 12844（同上、検品の進め方）
+- agent-operations/rejected-ideas-survive-compression ← スレ 16004（却下した案と圧縮）
+- agent-operations/permissions-with-reasons ← スレ 13380（許可の理由を落とさない）
+- agent-operations/verify-on-recipients-entry ← スレ 26808（「直った」と言う前の検品）
+- agent-operations/quality-rules-that-stick ← スレ 13234（品質の決まりの定着）
+- agent-operations/idempotent-scheduled-tasks ← スレ 30679（定期タスクの二重実行防止）
 
 引用は最小限にし、本文は要約で書く。出典リンクを必ず付ける（25ch.jp利用規約
 「リンク・引用・まとめ」による）。

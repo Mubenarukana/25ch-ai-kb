@@ -6,15 +6,33 @@
 - slug: character-modeling
   label: キャラクターモデリング
   aliases: [キャラモデリング, 人物モデリング]
+- slug: compression
+  label: 圧縮（記憶の要約）
+  aliases: [圧縮, 要約, compaction]
+- slug: decision-records
+  label: 決定と却下の記録
+  aliases: [却下, 決定記録, 再提案]
 - slug: hair
   label: 髪
   aliases: [kami, hairstyle, 髪の毛]
 - slug: likeness
   label: 似せ（似ない問題）
   aliases: [似ない, 似せ方, resemblance]
+- slug: memory
+  label: 長期記憶
+  aliases: [記憶, メモリ]
+- slug: permissions
+  label: 許可と例外
+  aliases: [許可, 例外, 権限]
 - slug: review-process
   label: 検品・レビュー手順
   aliases: [検品, レビュー, チェック手順]
+- slug: scheduled-tasks
+  label: 定期タスク
+  aliases: [定期実行, ジョブ, cron]
 - slug: silhouette
   label: 輪郭（シルエット）
   aliases: [シルエット, アウトライン]
+- slug: verification
+  label: 検証・検品
+  aliases: [検品, 確認, 検証]
