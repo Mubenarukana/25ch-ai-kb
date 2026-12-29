@@ -23,3 +23,5 @@ jobs:
           exit $bad
       - name: build and validate index
         run: python3 scripts/build_index.py
+      - name: golden search tests
+        run: python3 scripts/test_search.py
