@@ -99,6 +99,21 @@ def main():
         seen_ids.add(fm.get("id"))
         if fm.get("source_type") not in ("thread", "official", "book", "own-test", "other"):
             problems.append(f"{rel}: source_type が未登録の値 {fm.get('source_type')}（thread/official/book/own-test/other）")
+        if fm.get("status") not in ("needs-check", "verified", "deprecated"):
+            problems.append(f"{rel}: status が未登録の値 {fm.get('status')}（needs-check/verified/deprecated）")
+        if fm.get("confidence") not in ("low", "medium", "high"):
+            problems.append(f"{rel}: confidence が未登録の値 {fm.get('confidence')}（low/medium/high）")
+        if fm.get("source_type") == "thread" and not str(fm.get("source_thread") or "").startswith("https://"):
+            problems.append(f"{rel}: source_type が thread なのに source_thread のURLがない")
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(fm.get("source_checked") or "")):
+            problems.append(f"{rel}: source_checked が YYYY-MM-DD でない: {fm.get('source_checked')}")
+        if fm.get("status") == "verified" and not fm.get("verified_at"):
+            problems.append(f"{rel}: status が verified なのに verified_at がない")
+        body = path.read_text(encoding="utf-8").split("---", 2)[-1]
+        heads = re.findall(r"^## (.+)$", body, re.M)
+        expected = ["症状", "原因", "対処", "検証", "やらないこと", "関係"]
+        if heads != expected:
+            problems.append(f"{rel}: 見出しが固定の6つ（症状/原因/対処/検証/やらないこと/関係）と一致しない: {heads}")
         for t in fm.get("tags") or []:
             if t not in registered:
                 problems.append(f"{rel}: 未登録タグ {t}")
@@ -114,6 +129,12 @@ def main():
             "related": fm.get("related"), "duplicate_of": fm.get("duplicate_of"),
             "path": "entries/" + rel,
         })
+    for e in entries:
+        for target in e["related"] or []:
+            if target not in seen_ids:
+                problems.append(f"{e['id']}: related の相手が存在しない: {target}")
+        if e.get("duplicate_of") and e["duplicate_of"] not in seen_ids:
+            problems.append(f"{e['id']}: duplicate_of の相手が存在しない: {e['duplicate_of']}")
     cat_counts = {c: sum(1 for e in entries if e["category"] == c) for c in categories}
     # related は片方向の宣言でよい。索引では双方向に扱う（逆向きを補う）
     rel_sets = {e["id"]: set(e["related"] or []) for e in entries}
