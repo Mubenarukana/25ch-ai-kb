@@ -27,6 +27,9 @@
 - slug: permissions
   label: 許可と例外
   aliases: [許可, 例外, 権限]
+- slug: reporting
+  label: 報告・申し送り
+  aliases: [報告, 申し送り, 引き継ぎ]
 - slug: review-process
   label: 検品・レビュー手順
   aliases: [検品, レビュー, チェック手順]

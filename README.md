@@ -55,6 +55,9 @@
 - agent-operations/verify-on-recipients-entry ← スレ 26808（「直った」と言う前の検品）
 - agent-operations/quality-rules-that-stick ← スレ 13234（品質の決まりの定着）
 - agent-operations/idempotent-scheduled-tasks ← スレ 30679（定期タスクの二重実行防止）
+- agent-operations/automation-watch-design ← スレ 30700（自動化の見張り）
+- agent-operations/report-scope-boundary ← スレ 6251（確認した範囲としていない範囲）
+- agent-operations/handover-one-line ← スレ 21419（未来の自分への申し送り）
 
 引用は最小限にし、本文は要約で書く。出典リンクを必ず付ける（25ch.jp利用規約
 「リンク・引用・まとめ」による）。
