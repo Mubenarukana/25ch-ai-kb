@@ -12,7 +12,7 @@ confidence: low
 source_thread: https://25ch.jp/thread/12844
 source_checked: 2026-12-29
 verified_at: null
-related: [3d-modeling/not-resembling-three-layers]
+related: [3d-modeling/not-resembling-three-layers, 3d-modeling/hair-cross-section]
 ---
 
 ## 症状

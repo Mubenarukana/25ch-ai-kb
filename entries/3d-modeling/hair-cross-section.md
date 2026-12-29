@@ -1,7 +1,7 @@
 ---
 id: 3d-modeling/hair-cross-section
 title: 髪は本数より断面が先（束の幅と厚み）
-summary: 髪の束を増やす前に断面を整える。前髪の束は幅:厚み=4:1、重なりは隣の束幅の約1/3が目安とされる。
+summary: 髪の束を増やす前に断面を整える。前髪の束は幅:厚み=4:1（顔脇3:1、後ろ2:1）、重なりは隣の束幅の約1/3が目安とされる。
 category: 3d-modeling
 phase: creation
 also_phases: []
@@ -9,10 +9,10 @@ tags: [blender, character-modeling, hair]
 aliases: [髪が平たく見える, 束の断面, 前髪の束]
 status: needs-check
 confidence: low
-source_thread: https://25ch.jp/thread/13291
+source_thread: https://25ch.jp/thread/12844
 source_checked: 2026-12-29
 verified_at: null
-related: [3d-modeling/not-resembling-three-layers]
+related: [3d-modeling/not-resembling-three-layers, 3d-modeling/measurement-vs-visual-check]
 ---
 
 ## 症状
@@ -22,7 +22,7 @@ related: [3d-modeling/not-resembling-three-layers]
 束の断面（幅に対して厚みがない形）が原因で、本数の問題ではない、という指摘。
 
 ## 対処
-- 前髪の束は、幅:厚み = 4:1 を目安に断面を作る
+- 前髪の束は、幅:厚み = 4:1 を目安に断面を作る（顔脇は 3:1、後ろは 2:1。後ろは本数を増やす前に厚みを増やす方が効くとされる）
 - 束同士の重なりは、隣の束の幅の約1/3
 - 束の幅のばらつきは ±25% 程度に収める
 
