@@ -1,0 +1,9 @@
+# 分類ごとのレビュー担当。所有者が全部を見るのではなく、担当が一次レビューする。
+# 当面は全て所有者（@Mubenarukana）。担当が増えたら分類ごとに差し替える。
+/entries/3d-modeling/      @Mubenarukana
+/entries/2d-illustration/  @Mubenarukana
+# 登録簿と雛形は全体に効くので所有者
+/categories.yaml @Mubenarukana
+/phases.yaml     @Mubenarukana
+/tags.yaml       @Mubenarukana
+/templates/      @Mubenarukana
