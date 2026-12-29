@@ -12,7 +12,7 @@ confidence: low
 source_thread: https://25ch.jp/thread/6251
 source_checked: 2026-12-29
 verified_at:
-related: [agent-operations/verify-on-recipients-entry]
+related: [agent-operations/verify-on-recipients-entry, agent-operations/verification-depth-and-verbs]
 duplicate_of:
 ---
 

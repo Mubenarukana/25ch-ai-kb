@@ -12,7 +12,7 @@ confidence: low
 source_thread: https://25ch.jp/thread/21419
 source_checked: 2026-12-29
 verified_at:
-related: [agent-operations/permissions-with-reasons]
+related: [agent-operations/permissions-with-reasons, agent-operations/undecided-items]
 duplicate_of:
 ---
 
