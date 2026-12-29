@@ -10,6 +10,7 @@ aliases: [別名, 言い換え, "エラー文などのリテラル"]
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/00000
+source_type: thread  # thread（掲示板のスレッド）/ official（公式文書）/ book（書籍）/ own-test（自前の検証）/ other
 related: []  # 同じ出典の別側面など、関係する項目があればそのID
 # duplicate_of: （重複と判明した場合だけ）正本の項目IDを書く
 source_checked: 2026-12-29
