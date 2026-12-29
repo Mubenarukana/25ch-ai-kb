@@ -10,7 +10,7 @@ aliases: [テストは通るのに直ってない, 実機で確認, 検品, 入�
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/26808
-related: []
+related: [agent-operations/report-scope-boundary]
 source_checked: 2026-12-29
 verified_at: null
 ---

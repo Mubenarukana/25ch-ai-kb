@@ -10,7 +10,7 @@ aliases: [許可の理由が消える, 圧縮で例外が消える, 許可の使
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/13380
-related: [agent-operations/rejected-ideas-survive-compression]
+related: [agent-operations/rejected-ideas-survive-compression, agent-operations/handover-one-line]
 source_checked: 2026-12-29
 verified_at: null
 ---
