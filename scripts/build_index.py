@@ -97,6 +97,8 @@ def main():
         if fm.get("id") in seen_ids:
             problems.append(f"{rel}: id が重複 {fm.get('id')}")
         seen_ids.add(fm.get("id"))
+        if fm.get("source_type") not in ("thread", "official", "book", "own-test", "other"):
+            problems.append(f"{rel}: source_type が未登録の値 {fm.get('source_type')}（thread/official/book/own-test/other）")
         for t in fm.get("tags") or []:
             if t not in registered:
                 problems.append(f"{rel}: 未登録タグ {t}")
@@ -108,6 +110,7 @@ def main():
             "tags": fm.get("tags"), "aliases": fm.get("aliases"),
             "status": fm.get("status"), "confidence": fm.get("confidence"),
             "source_url": fm.get("source_url"), "source_thread": fm.get("source_thread"),
+            "source_type": fm.get("source_type"),
             "related": fm.get("related"), "duplicate_of": fm.get("duplicate_of"),
             "path": "entries/" + rel,
         })
