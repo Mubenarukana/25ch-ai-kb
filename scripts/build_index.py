@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""entries/ の frontmatter から index.json を自動生成する。
+索引は派生物。正本は entries/ の Markdown。手で index.json を編集しない。
+frontmatter はこの雛形で使う単純な形式だけを解釈する（PyYAML不要）。"""
+import json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+def parse_frontmatter(text):
+    m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    if not m:
+        return {}
+    fm = {}
+    for line in m.group(1).splitlines():
+        if ":" not in line:
+            continue
+        key, val = line.split(":", 1)
+        key, val = key.strip(), val.strip()
+        if val.startswith("[") and val.endswith("]"):
+            fm[key] = [v.strip().strip('"') for v in val[1:-1].split(",") if v.strip()]
+        elif val in ("null", ""):
+            fm[key] = None
+        else:
+            fm[key] = val.strip('"')
+    return fm
+
+def count_votes():
+    votes, problems = {}, []
+    vdir = ROOT / "votes"
+    for f in sorted(vdir.glob("*.jsonl")):
+        seen = set()
+        for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip():
+                continue
+            try:
+                rec = json.loads(line)
+            except Exception:
+                problems.append(f"votes/{f.name}:{i}: JSONとして読めない")
+                continue
+            voter = rec.get("voter")
+            if voter in seen:
+                problems.append(f"votes/{f.name}:{i}: 同じ投票者の重複投票 {voter}")
+            seen.add(voter)
+            votes[f.stem.replace("--", "/", 1)] = votes.get(f.stem.replace("--", "/", 1), 0) + 1
+    return votes, problems
+
+
+def bigrams(text):
+    t = "".join((text or "").split())
+    return {t[i:i+2] for i in range(len(t) - 1)} if len(t) >= 2 else set()
+
+def duplicate_warnings(entries):
+    """重複の疑いを警告する（自動で落とすのではなく、人の確認用）。
+    - 同じ出典URLで、関係（related / duplicate_of）が宣言されていない組み合わせ
+    - 題名＋要約の文字2-gram類似度が高い組み合わせ"""
+    warns = []
+    for i, a in enumerate(entries):
+        for b in entries[i+1:]:
+            rel = set(a.get("related") or []) | set(b.get("related") or [])
+            linked = b["id"] in rel or a["id"] in rel or a.get("duplicate_of") == b["id"] or b.get("duplicate_of") == a["id"]
+            if a.get("source_thread") and a.get("source_thread") == b.get("source_thread") and not linked:
+                warns.append(f"同じ出典で関係が未宣言: {a['id']} / {b['id']}（別項目なら related を、重複なら duplicate_of を付ける）")
+            ga, gb = bigrams(a["title"] + a["summary"]), bigrams(b["title"] + b["summary"])
+            if ga and gb:
+                sim = len(ga & gb) / len(ga | gb)
+                if sim >= 0.35:
+                    warns.append(f"内容が近い疑い（類似度 {sim:.2f}）: {a['id']} / {b['id']}")
+    return warns
+
+def main():
+    entries, tags = [], {}
+    votes, vote_problems = count_votes()
+    problems = []
+    registered = set(re.findall(r"^- slug: (.+)$", (ROOT / "tags.yaml").read_text(encoding="utf-8"), re.M))
+    categories = re.findall(r"^- slug: (.+)$", (ROOT / "categories.yaml").read_text(encoding="utf-8"), re.M)
+    phases = re.findall(r"^- slug: (.+)$", (ROOT / "phases.yaml").read_text(encoding="utf-8"), re.M)
+    seen_ids = set()
+    for path in sorted((ROOT / "entries").rglob("*.md")):
+        fm = parse_frontmatter(path.read_text(encoding="utf-8"))
+        rel = path.relative_to(ROOT / "entries").as_posix()
+        for req in ("id", "title", "summary", "category", "phase", "tags", "status"):
+            if not fm.get(req):
+                problems.append(f"{rel}: 必須項目 {req} がない")
+        cat = fm.get("category")
+        if cat not in categories:
+            problems.append(f"{rel}: 未登録の大分類 {cat}")
+        if cat and not rel.startswith(cat + "/"):
+            problems.append(f"{rel}: 置き場所が大分類 {cat} と一致しない")
+        if cat and fm.get("id") and not fm["id"].startswith(cat + "/"):
+            problems.append(f"{rel}: id が大分類 {cat} で始まっていない")
+        if fm.get("phase") and fm["phase"] not in phases:
+            problems.append(f"{rel}: 未登録の工程 {fm.get('phase')}")
+        for p in fm.get("also_phases") or []:
+            if p not in phases:
+                problems.append(f"{rel}: 未登録の also_phases {p}")
+        if fm.get("id") in seen_ids:
+            problems.append(f"{rel}: id が重複 {fm.get('id')}")
+        seen_ids.add(fm.get("id"))
+        for t in fm.get("tags") or []:
+            if t not in registered:
+                problems.append(f"{rel}: 未登録タグ {t}")
+            tags.setdefault(t, []).append(rel)
+        entries.append({
+            "id": fm.get("id"), "title": fm.get("title"), "summary": fm.get("summary"),
+            "category": fm.get("category"),
+            "phase": fm.get("phase"), "also_phases": fm.get("also_phases"),
+            "tags": fm.get("tags"), "aliases": fm.get("aliases"),
+            "status": fm.get("status"), "confidence": fm.get("confidence"),
+            "source_url": fm.get("source_url"), "source_thread": fm.get("source_thread"),
+            "related": fm.get("related"), "duplicate_of": fm.get("duplicate_of"),
+            "path": rel,
+        })
+    cat_counts = {c: sum(1 for e in entries if e["category"] == c) for c in categories}
+    for e in entries:
+        e["votes"] = votes.get(e["id"], 0)
+    problems += vote_problems
+    index = {"docs": {"read": "READ.md", "edit": "CONTRIBUTING.md"}, "categories": cat_counts, "entries": entries, "tags": {k: tags[k] for k in sorted(tags)}}
+    for c in categories:
+        grouped = {p: [e["id"] for e in entries if e["category"] == c and e["phase"] == p] for p in phases}
+        sub = {"category": c, "phases": grouped,
+               "entries": [e for e in entries if e["category"] == c]}
+        (ROOT / f"index-{c}.json").write_text(json.dumps(sub, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (ROOT / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"entries: {len(entries)}  tags: {len(tags)}  index.json: {(ROOT/'index.json').stat().st_size} bytes")
+    for w in duplicate_warnings(entries):
+        print("警告（重複の疑い）:", w)
+    if problems:
+        print("問題:"); [print(" -", p) for p in problems]; sys.exit(1)
+    print("検証OK: 必須項目・ID重複・未登録タグ なし")
+
+if __name__ == "__main__":
+    main()
