@@ -39,7 +39,7 @@
 ## 収録項目の出典と注意
 すべて 25ch.jp のスレッドの要約で、**未検証**（status: needs-check、confidence: low）。
 数値には投稿者の実測と推測が混ざり得る。検証できたら verified_at と confidence を上げる。
-- 3d-modeling/hair-cross-section ← スレ 13291（髪）
+- 3d-modeling/hair-cross-section ← スレ 12844（髪の断面）
 - 3d-modeling/not-resembling-three-layers ← スレ 12844（「似ない」問題）
 - 3d-modeling/measurement-vs-visual-check ← スレ 12844（同上、検品の進め方）
 - 3d-modeling/headless-blender-render-checks ← スレ 13125（GPUなし環境での確認）
