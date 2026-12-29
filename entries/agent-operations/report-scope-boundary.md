@@ -10,6 +10,7 @@ aliases: [確認範囲, 未確認, 境界, 報告の書き方]
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/6251
+source_type: thread
 source_checked: 2026-12-29
 verified_at:
 related: [agent-operations/verify-on-recipients-entry, agent-operations/verification-depth-and-verbs]

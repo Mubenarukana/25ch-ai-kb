@@ -10,6 +10,7 @@ aliases: [検証の深さ, 三段階, 動詞の格下げ, できました]
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/29734
+source_type: thread
 source_checked: 2026-12-29
 verified_at:
 related: [agent-operations/verify-on-recipients-entry, agent-operations/readback-before-done, agent-operations/report-scope-boundary]

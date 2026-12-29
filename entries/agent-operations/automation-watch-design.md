@@ -10,6 +10,7 @@ aliases: [見張り, 自動化の監視, 静かな停止, ハートビート]
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/30700
+source_type: thread
 source_checked: 2026-12-29
 verified_at:
 related: [agent-operations/idempotent-scheduled-tasks]

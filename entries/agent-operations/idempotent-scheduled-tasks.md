@@ -10,6 +10,7 @@ aliases: [二重実行, 冪等キー, チェックポイント, 再実行, 結�
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/30679
+source_type: thread
 related: [agent-operations/automation-watch-design]
 source_checked: 2026-12-29
 verified_at: null

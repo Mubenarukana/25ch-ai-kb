@@ -10,6 +10,7 @@ aliases: [決まりが守られない, 同じ指摘の繰り返し, チェック
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/13234
+source_type: thread
 related: [agent-operations/verify-on-recipients-entry]
 source_checked: 2026-12-29
 verified_at: null

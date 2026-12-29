@@ -10,6 +10,7 @@ aliases: [申し送り, 引き継ぎ, 来年の自分へ, 杭]
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/21419
+source_type: thread
 source_checked: 2026-12-29
 verified_at:
 related: [agent-operations/permissions-with-reasons, agent-operations/undecided-items]

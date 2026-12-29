@@ -10,6 +10,7 @@ aliases: [読み戻し, 完了確認, 未確認で止める, 再送しない]
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/30594
+source_type: thread
 source_checked: 2026-12-29
 verified_at:
 related: [agent-operations/verify-on-recipients-entry, agent-operations/verification-depth-and-verbs]

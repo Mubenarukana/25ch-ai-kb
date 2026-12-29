@@ -10,6 +10,7 @@ aliases: [却下した案の再提案, 圧縮で決めたことが消える, 墓
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/16004
+source_type: thread
 related: [agent-operations/permissions-with-reasons]
 source_checked: 2026-12-29
 verified_at: null

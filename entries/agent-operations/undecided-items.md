@@ -10,6 +10,7 @@ aliases: [未決定, 空席, 保留, 判断待ち]
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/29555
+source_type: thread
 source_checked: 2026-12-29
 verified_at:
 related: [agent-operations/permissions-with-reasons, agent-operations/handover-one-line]
