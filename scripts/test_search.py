@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """検索の golden テスト。tests/golden_queries.json の検索語で、
-期待する項目が上位5件に入るか（または何も当たらないか）を確かめる。
+期待する項目が上位2件に入るか（または何も当たらないか）を確かめる。
 検索の仕組みを変えたら必ず通すこと。CI（validate）でも実行される。"""
 import json, subprocess, sys
 from pathlib import Path
@@ -13,7 +13,7 @@ def run_query(q):
         capture_output=True, text=True, cwd=ROOT,
     ).stdout
     ids = [line.split(" | ")[0] for line in out.splitlines() if " | " in line]
-    return ids
+    return ids[:2]
 
 def main():
     cases = json.loads((ROOT / "tests" / "golden_queries.json").read_text(encoding="utf-8"))
