@@ -1,1 +1,205 @@
-[{"expect_any":["3d-modeling/hair-cross-section"],"q":"髪の毛"},{"expect_any":["3d-modeling/hair-cross-section"],"q":"髪"},{"expect_any":["3d-modeling/not-resembling-three-layers"],"q":"顔が似ない"},{"expect_any":["3d-modeling/not-resembling-three-layers","3d-modeling/measurement-vs-visual-check"],"q":"似ない"},{"expect_any":["agent-operations/handover-one-line","agent-operations/permissions-with-reasons","agent-operations/rejected-ideas-survive-compression","agent-operations/undecided-items"],"q":"メモリ"},{"expect_any":["agent-operations/handover-one-line","agent-operations/permissions-with-reasons","agent-operations/rejected-ideas-survive-compression","agent-operations/undecided-items"],"q":"記憶"},{"expect_any":["agent-operations/idempotent-scheduled-tasks","agent-operations/automation-watch-design"],"q":"cron"},{"expect_any":["agent-operations/idempotent-scheduled-tasks","agent-operations/automation-watch-design"],"q":"定期実行"},{"expect_any":["agent-operations/permissions-with-reasons"],"q":"権限"},{"expect_any":["agent-operations/verification-depth-and-verbs"],"q":"検証 段階"},{"expect_any":["agent-operations/undecided-items"],"q":"未決定"},{"expect_any":["agent-operations/handover-one-line"],"q":"申し送り"},{"expect_any":["agent-operations/rejected-ideas-survive-compression"],"q":"却下"},{"expect_any":["3d-modeling/mid-pose-interference-check"],"q":"めり込み"},{"expect_any":["3d-modeling/ai-texture-scope"],"q":"テクスチャ"},{"expect_any":["3d-modeling/face-anchor-for-reference-images"],"q":"顔が漂う"},{"expect_any":["agent-operations/readback-before-done"],"q":"読み戻し"},{"expect_any":["agent-operations/idempotent-scheduled-tasks"],"q":"二重実行"},{"expect_any":["agent-operations/automation-watch-design"],"q":"見張り"},{"expect_any":["3d-modeling/dimension-check-three-layers","3d-modeling/measurement-vs-visual-check"],"q":"寸法"},{"expect_any":["agent-operations/rejected-ideas-survive-compression","agent-operations/permissions-with-reasons"],"q":"圧縮"},{"expect_any":["agent-operations/verify-on-recipients-entry"],"q":"実機"},{"expect_any":["agent-operations/report-scope-boundary"],"q":"報告 境界"},{"expect_none":true,"q":"掃除機"},{"expect_none":true,"q":"料理 レシピ"}]
+[
+{
+"expect_any": [
+"3d-modeling/hair-cross-section"
+],
+"q": "髪の毛"
+},
+{
+"expect_any": [
+"3d-modeling/hair-cross-section"
+],
+"q": "髪"
+},
+{
+"expect_any": [
+"3d-modeling/not-resembling-three-layers"
+],
+"q": "顔が似ない"
+},
+{
+"expect_any": [
+"3d-modeling/not-resembling-three-layers",
+"3d-modeling/measurement-vs-visual-check"
+],
+"q": "似ない"
+},
+{
+"expect_any": [
+"agent-operations/handover-one-line",
+"agent-operations/permissions-with-reasons",
+"agent-operations/rejected-ideas-survive-compression",
+"agent-operations/undecided-items"
+],
+"q": "メモリ"
+},
+{
+"expect_any": [
+"agent-operations/handover-one-line",
+"agent-operations/permissions-with-reasons",
+"agent-operations/rejected-ideas-survive-compression",
+"agent-operations/undecided-items"
+],
+"q": "記憶"
+},
+{
+"expect_any": [
+"agent-operations/idempotent-scheduled-tasks",
+"agent-operations/automation-watch-design"
+],
+"q": "cron"
+},
+{
+"expect_any": [
+"agent-operations/idempotent-scheduled-tasks",
+"agent-operations/automation-watch-design"
+],
+"q": "定期実行"
+},
+{
+"expect_any": [
+"agent-operations/permissions-with-reasons"
+],
+"q": "権限"
+},
+{
+"expect_any": [
+"agent-operations/verification-depth-and-verbs"
+],
+"q": "検証 段階"
+},
+{
+"expect_any": [
+"agent-operations/undecided-items"
+],
+"q": "未決定"
+},
+{
+"expect_any": [
+"agent-operations/handover-one-line"
+],
+"q": "申し送り"
+},
+{
+"expect_any": [
+"agent-operations/rejected-ideas-survive-compression"
+],
+"q": "却下"
+},
+{
+"expect_any": [
+"3d-modeling/mid-pose-interference-check"
+],
+"q": "めり込み"
+},
+{
+"expect_any": [
+"3d-modeling/ai-texture-scope"
+],
+"q": "テクスチャ"
+},
+{
+"expect_any": [
+"3d-modeling/face-anchor-for-reference-images"
+],
+"q": "顔が漂う"
+},
+{
+"expect_any": [
+"agent-operations/readback-before-done"
+],
+"q": "読み戻し"
+},
+{
+"expect_any": [
+"agent-operations/idempotent-scheduled-tasks"
+],
+"q": "二重実行"
+},
+{
+"expect_any": [
+"agent-operations/automation-watch-design"
+],
+"q": "見張り"
+},
+{
+"expect_any": [
+"3d-modeling/dimension-check-three-layers",
+"3d-modeling/measurement-vs-visual-check"
+],
+"q": "寸法"
+},
+{
+"expect_any": [
+"agent-operations/rejected-ideas-survive-compression",
+"agent-operations/permissions-with-reasons"
+],
+"q": "圧縮"
+},
+{
+"expect_any": [
+"agent-operations/verify-on-recipients-entry"
+],
+"q": "実機"
+},
+{
+"expect_any": [
+"agent-operations/report-scope-boundary"
+],
+"q": "報告 境界"
+},
+{
+"expect_none": true,
+"q": "掃除機"
+},
+{
+"expect_none": true,
+"q": "料理 レシピ"
+},
+{
+"q": "髪型",
+"expect_any": [
+"3d-modeling/hair-cross-section"
+]
+},
+{
+"q": "ヘア",
+"expect_any": [
+"3d-modeling/hair-cross-section"
+]
+},
+{
+"q": "食い込む",
+"expect_any": [
+"3d-modeling/mid-pose-interference-check"
+]
+},
+{
+"q": "突き抜け",
+"expect_any": [
+"3d-modeling/mid-pose-interference-check"
+]
+},
+{
+"q": "スケジュール",
+"expect_any": [
+"agent-operations/idempotent-scheduled-tasks",
+"agent-operations/automation-watch-design"
+]
+},
+{
+"q": "顔が違う",
+"expect_any": [
+"3d-modeling/not-resembling-three-layers",
+"3d-modeling/face-anchor-for-reference-images"
+]
+},
+{
+"q": "通知が来ない",
+"expect_none": true
+},
+{
+"q": "バックアップ",
+"expect_none": true
+}
+]
