@@ -33,6 +33,8 @@ def parse_frontmatter(text):
             continue
         key, val = line.split(":", 1)
         key, val = key.strip(), val.strip()
+        if " #" in val and not val.startswith('"'):
+            val = val.split(" #", 1)[0].rstrip()
         if key in fm:
             dups.append(key)
             continue
