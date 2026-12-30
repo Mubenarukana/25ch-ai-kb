@@ -119,7 +119,8 @@ def search(query, include_deprecated=False):
     for _, c in docs:
         for tok in c:
             df[tok] += 1
-    q_tokens = set(tokenize(query, for_query=True))
+    raw_tokens = set(tokenize(query, for_query=True))
+    q_tokens = set(raw_tokens)
     for extra_text in expand_query(query, alias_to_slug, registry):
         q_tokens.update(tokenize(extra_text, for_query=True))
     if not q_tokens:
@@ -135,8 +136,10 @@ def search(query, include_deprecated=False):
                 continue
             idf = math.log(1 + (len(docs) - df[tok] + 0.5) / (df[tok] + 0.5))
             score += idf * (tf * (k1 + 1)) / (tf + k1 * (1 - b + b * dl / avg_len))
-        if score > 0:
-            scored.append((score, e))
+        # 検索語（展開前）のバイグラムがどれだけ当たったか。半分未満は無関係として外す
+        coverage = (len(raw_tokens & set(counts)) / len(raw_tokens)) if raw_tokens else 0
+        if score > 0 and coverage >= 0.5:
+            scored.append((score, e, coverage))
     scored.sort(key=lambda x: (-x[0], -CONF_RANK.get(x[1].get("confidence"), 0), -(x[1].get("votes") or 0)))
     return scored
 
@@ -149,8 +152,9 @@ def main():
     if not scored:
         print("見つかりませんでした。タグ登録簿（tags.yaml）の別名も確認してください。")
         return
-    for score, e in scored[:5]:
-        print(f"{e['id']} | {e['title']} | {e['summary']} | 状態:{e['status']} 確度:{e['confidence']} 投票:{e.get('votes',0)}")
+    for score, e, coverage in scored[:5]:
+        weak = " 弱い一致" if coverage < 0.6 else ""
+        print(f"{e['id']} | {e['title']} | {e['summary']} | 状態:{e['status']} 確度:{e['confidence']} 投票:{e.get('votes',0)} 点数:{score:.1f}{weak}")
 
 if __name__ == "__main__":
     main()
