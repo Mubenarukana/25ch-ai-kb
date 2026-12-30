@@ -6,7 +6,7 @@ category: 3d-modeling
 phase: creation
 also_phases: [export]
 tags: [blender, character-modeling, likeness, silhouette]
-aliases: [似ない, 数値が合うのに似ない, 型抜きのように硬い]
+aliases: [似ない, 数値が合うのに似ない, 型抜きのように硬い, 顔が違う]
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/12844
