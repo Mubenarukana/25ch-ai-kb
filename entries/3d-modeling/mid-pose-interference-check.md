@@ -6,7 +6,7 @@ category: 3d-modeling
 phase: creation
 also_phases: [motion]
 tags: [blender, character-modeling]
-aliases: [めり込み, 干渉チェック, 途中姿勢, ピボット]
+aliases: [めり込み, 干渉チェック, 途中姿勢, ピボット, 食い込む, 突き抜け]
 status: needs-check
 confidence: low
 source_thread: https://25ch.jp/thread/13125
